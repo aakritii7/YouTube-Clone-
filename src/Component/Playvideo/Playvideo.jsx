@@ -6,10 +6,26 @@ import share from '../../assets/share.png'
 import save from '../../assets/save.png'
 import aaku from '../../assets/aaku.jpg'
 import user_profile from '../../assets/user_profile.jpg'
+import { useEffect, useState } from 'react'
+import { API_KEY } from '../../data'
 
 
 
 const Playvideo = ({videoId}) => {
+    const [apiData,setApiData] = useState(null);
+    const fetchVideoData = async () =>{
+        //Fetching Videos Data
+        const videoDetails_url = `https://youtube.googleapis.com/youtube/v3/videos?part=snippet%2CcontentDetails%2Cstatistics&id=${videoId}&key=${API_KEY}`;
+        await fetch(videoDetails_url).then(res=>res.json().then(data=>setApiData(data.items[0])));
+        
+    }
+
+    useEffect(()=>{
+        fetchVideoData();
+
+    },[])
+
+
   return (
     <div className='play-video'>
         {/* <video src={video1} controls autoPlay muted></video> */}
