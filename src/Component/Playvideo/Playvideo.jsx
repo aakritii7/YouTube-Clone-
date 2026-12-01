@@ -7,7 +7,8 @@ import save from '../../assets/save.png'
 import aaku from '../../assets/aaku.jpg'
 import user_profile from '../../assets/user_profile.jpg'
 import { useEffect, useState } from 'react'
-import { API_KEY } from '../../data'
+import { API_KEY, valueConvertor } from '../../data'
+import moment from 'moment'
 
 
 
@@ -30,12 +31,12 @@ const Playvideo = ({videoId}) => {
     <div className='play-video'>
         {/* <video src={video1} controls autoPlay muted></video> */}
         <iframe src={`https://www.youtube.com/embed/${videoId}?autoplay=1`} frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        <h3>Best YouTube Channel To Learn Web Development</h3>
+        <h3>{apiData?apiData.snippet.title:"Title Here"}</h3>
         <div className="play-video-info">
-            <p>1525 Views &bull; 2 days ago</p>
+            <p>{apiData?valueConvertor(apiData.statistics.viewCount):"16k"} Views &bull; {apiData?moment(apiData.snippet.publishedAt).fromNow():""}</p>
             <div>
-                <span><img src={like} alt="" />125</span>
-                <span><img src={dislike} alt="" />2</span>
+                <span><img src={like} alt="" />{apiData?valueConvertor(apiData.statistics.likeCount):155}</span>
+                <span><img src={dislike} alt="" /></span>
                 <span><img src={share} alt="" />Share</span>
                 <span><img src={save} alt="" />Save</span>
             </div>
